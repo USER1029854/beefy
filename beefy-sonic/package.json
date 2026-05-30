@@ -1,0 +1,28 @@
+{
+  "name": "beefy-sonic",
+  "version": "1.0.0",
+  "description": "Beefy Staked Sonic",
+  "main": "index.js",
+  "author": "Beefy",
+  "license": "MIT",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test",
+    "coverage": "forge coverage",
+    "coverage:lcov": "forge coverage --report lcov",
+    "deploy": "forge script script/Deploy.s.sol --rpc-url $SONIC_RPC --private-key $DEPLOYER_PK --broadcast",
+    "deploy:gems": "forge script script/BeefyGems.s.sol --rpc-url $SONIC_RPC --private-key $DEPLOYER_PK --broadcast",
+    "test:slither": "slither . --config slither.config.json",
+    "test:gambit:gen": "./test/mutation/gambit.sh generate ./contracts/BeefySonic.sol",
+    "test:gambit:run": "./test/mutation/gambit.sh test 8",
+    "test:sumo": "npx sumo test"
+  },
+  "devDependencies": {
+    "@morenabarboni/sumo": "^2.5.4",
+    "@openzeppelin/contracts": "npm:@openzeppelin/contracts",
+    "@openzeppelin/contracts-upgradeable": "npm:@openzeppelin/contracts-upgradeable"
+  },
+  "dependencies": {
+    "web3-utils": "^4.3.3"
+  }
+}
